@@ -182,4 +182,31 @@ mod tests {
         let lines = report(&offer, &ours(&[russh::kex::CURVE25519]));
         assert!(lines.last().unwrap().starts_with("Every part has a method in common"), "{lines:?}");
     }
+
+    /// russh puts most algorithms behind crate features. An update that drops one would lock people out of servers
+    /// that need it, so this fails when the list changes.
+    #[test]
+    fn offers_the_expected_algorithms() {
+        let ours = ours(crate::ssh::KEX_ORDER);
+        assert_eq!(
+            ours.host_key,
+            [
+                "ssh-ed25519",
+                "ecdsa-sha2-nistp256",
+                "ecdsa-sha2-nistp384",
+                "ecdsa-sha2-nistp521",
+                "rsa-sha2-512",
+                "rsa-sha2-256",
+                "ssh-rsa"
+            ]
+        );
+        assert_eq!(
+            ours.cipher,
+            ["chacha20-poly1305@openssh.com", "aes256-gcm@openssh.com", "aes256-ctr", "aes192-ctr", "aes128-ctr"]
+        );
+        assert_eq!(
+            ours.mac,
+            ["hmac-sha2-512-etm@openssh.com", "hmac-sha2-256-etm@openssh.com", "hmac-sha2-512", "hmac-sha2-256"]
+        );
+    }
 }
