@@ -6,6 +6,17 @@ installs it and starts Cablebag again. Every version is also on the
 
 ---
 
+## 0.21.7 · not released yet
+
+- **Security: SSH is better protected against a malicious server.** The SSH library (russh 0.66) has several
+  security fixes. Before, such a server could for example make Cablebag use more and more memory before you had
+  even signed in. Cablebag still offers servers the same encryption methods as before.
+- **Security: RSA keys are safer.** The part that works with RSA keys, for SSH and for organizations in
+  Vaultwarden, could reveal something about a private key through the time its calculations took. The new version
+  (rsa 0.10) fixes this.
+- Updated the other parts Cablebag is built on, among them the TLS library (rustls), the FTP library (suppaftp
+  13.1), Tauri 2.13, Svelte and the icons.
+
 ## 0.21.6 · 26 November 2026
 
 - CyberArk and PSM for SSH: Cablebag now also signs in first with a CyberArk password, LDAP or RADIUS, and brings
