@@ -621,7 +621,7 @@ async fn authenticate(h: &mut Handle, hop: &Hop, app: &AppHandle, out: &impl Sin
 /// the fixed groups, and some servers (Hetzner's storage boxes, ProFTPD mod_sftp) fail it while the fixed groups
 /// work, so it comes last here. The NIST curves are added after Curve25519, as OpenSSH allows them, for servers and
 /// devices that have nothing newer.
-const KEX_ORDER: &[russh::kex::Name] = &[
+pub(crate) const KEX_ORDER: &[russh::kex::Name] = &[
     russh::kex::MLKEM768X25519_SHA256,
     russh::kex::CURVE25519,
     russh::kex::CURVE25519_PRE_RFC_8731,

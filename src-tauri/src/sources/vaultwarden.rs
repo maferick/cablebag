@@ -110,10 +110,10 @@ fn decrypt_rsa(s: &str, private_der: &[u8]) -> Result<Vec<u8>> {
     use rsa::pkcs8::DecodePrivateKey;
     let (t, rest) = s.split_once('.').ok_or_else(|| anyhow!("not an encrypted value"))?;
     let data = B64.decode(rest.split('|').next().unwrap_or(""))?;
-    let key = rsa::RsaPrivateKey::from_pkcs8_der(private_der).map_err(|e| anyhow!("private key: {e}"))?;
+    let key = rsa::PrivateKey::from_pkcs8_der(private_der).map_err(|e| anyhow!("private key: {e}"))?;
     let out = match t {
-        "4" | "6" => key.decrypt(rsa::Oaep::new::<rsa_sha1::Sha1>(), &data),
-        "3" | "5" => key.decrypt(rsa::Oaep::new::<rsa_sha2::Sha256>(), &data),
+        "4" | "6" => key.decrypt(rsa::Oaep::<sha1::Sha1>::new(), &data),
+        "3" | "5" => key.decrypt(rsa::Oaep::<Sha256>::new(), &data),
         other => bail!("unsupported key wrapping type {other}"),
     };
     out.map_err(|e| anyhow!("organization key: {e}"))
@@ -809,5 +809,19 @@ mod tests {
         let kdf = json!({ "Kdf": 1, "KdfIterations": 3, "KdfMemory": 16, "KdfParallelism": 2 });
         let mk = master_key("p4ssw0rd", "user@example.com", &kdf).unwrap();
         assert_eq!(hex::encode(mk), include_str!("../../tests/bw_argon2_master.hex").trim());
+    }
+
+    /// Organization keys wrapped by OpenSSL (RSA-2048, OAEP with SHA-1 and with SHA-256), for a key made only for
+    /// this test: the 64 bytes 0, 1, 2, ... 63.
+    #[test]
+    fn rsa_wrapped_organization_keys_match_openssl() {
+        let der = B64.decode(include_str!("../../tests/bw_rsa_test_key.b64").trim()).unwrap();
+        let expected: Vec<u8> = (0..64).collect();
+        let sha1 = include_str!("../../tests/bw_rsa_oaep_sha1.txt").trim();
+        let sha256 = include_str!("../../tests/bw_rsa_oaep_sha256.txt").trim();
+        assert_eq!(decrypt_rsa(sha1, &der).unwrap(), expected);
+        assert_eq!(decrypt_rsa(sha256, &der).unwrap(), expected);
+        // The wrong hash for the data must fail, not give other bytes.
+        assert!(decrypt_rsa(&sha1.replacen("4.", "3.", 1), &der).is_err());
     }
 }
