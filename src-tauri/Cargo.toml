@@ -25,7 +25,9 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1.54.0", features = ["full"] }
 portable-pty = "0.9.0"
-russh = { version = "0.65.0", default-features = false, features = ["flate2", "ring", "rsa"] }
+# The default features also pull in aws-lc-rs, so the algorithms are named here. Without one of these, servers that
+# need it can no longer be reached (the test in sshprobe.rs checks the list).
+russh = { version = "0.66.1", default-features = false, features = ["flate2", "ring", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "kex-mlkem", "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1"] }
 russh-sftp = "3.0.1"
 anyhow = "1.0.104"
 thiserror = "2.0.21"
@@ -43,7 +45,7 @@ uuid = { version = "1.28.0", features = ["v4"] }
 tauri-plugin-dialog = "2.8.3"
 md-5 = "0.11.0"
 hex = "0.4.3"
-ssh-key = { version = "=0.7.0-rc.11", features = ["ed25519", "p256", "p384", "rsa", "encryption", "getrandom", "std"] }
+ssh-key = { version = "=0.7.0-rc.13", features = ["ed25519", "p256", "p384", "rsa", "encryption", "getrandom", "std"] }
 netstat2 = "0.11.2"
 sysinfo = "0.40.0"
 dns-lookup = "4.0.2"
@@ -59,10 +61,7 @@ sha2 = "0.11"
 sha1 = "0.11"
 aes = "0.9"
 cbc = "0.2"
-rsa = { version = "0.9", features = ["sha1"] }
-# rsa 0.9 is built on digest 0.10: its OAEP needs these older hashes (until rsa 0.10 is stable).
-rsa-sha1 = { package = "sha1", version = "0.10" }
-rsa-sha2 = { package = "sha2", version = "0.10" }
+rsa = "0.10"
 cipher = { version = "0.5", features = ["alloc", "block-padding"] }
 vnc-rs = "0.6"
 suppaftp = { version = "13.0.0", default-features = false, features = ["tokio", "tokio-rustls-ring", "deprecated"] }
