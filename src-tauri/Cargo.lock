@@ -541,7 +541,7 @@ dependencies = [
 
 [[package]]
 name = "cablebag"
-version = "0.21.6"
+version = "0.21.7"
 dependencies = [
  "aes 0.9.4",
  "aes-gcm",
