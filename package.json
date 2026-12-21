@@ -17,7 +17,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@lucide/svelte": "^1.87.0",
+    "@lucide/svelte": "^1.94.0",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-opener": "^2",
@@ -30,13 +30,13 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tauri-apps/cli": "^2",
-    "svelte": "^5.60.1",
-    "svelte-check": "^4.7.9",
+    "svelte": "^5.61.1",
+    "svelte-check": "^4.8.1",
     "typescript": "~6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   },
   "private": true
 }
