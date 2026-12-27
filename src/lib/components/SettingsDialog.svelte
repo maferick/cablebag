@@ -276,11 +276,11 @@
         <input bind:value={find} placeholder="Find a setting" aria-label="Find a setting" />
       </div>
       {#each groups as g}
-        {@const inGroup = shownPages.filter((p) => p.group === g)}
+        {const inGroup = $derived(shownPages.filter((p) => p.group === g))}
         {#if inGroup.length}
           <span class="group">{g}</span>
           {#each inGroup as p}
-            <button class:on={page === p.id} onclick={() => (app.settingsPage = p.id)}>{p.label}</button>
+            <button class={{ on: page === p.id }} onclick={() => (app.settingsPage = p.id)}>{p.label}</button>
           {/each}
         {/if}
       {/each}
@@ -509,7 +509,7 @@
             <SettingsRow><span class="muted">Nothing kept yet. A password lands here when you tick Remember on a login question.</span></SettingsRow>
           {/if}
           {#each shownSecrets as s (s.id)}
-            {@const info = secretInfo(s)}
+            {const info = $derived(secretInfo(s))}
             <SettingsItem name={info.name} detail={info.detail}>
               {#snippet mark()}<KeyRound size={15} />{/snippet}
               {#snippet actions()}

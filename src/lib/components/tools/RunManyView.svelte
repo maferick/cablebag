@@ -158,7 +158,7 @@
               {#if r.state === "running"}<span class="smark connecting"></span> running...
               {:else if r.state === "waiting"}<span class="muted">{r.on ? (running ? "waiting" : "") : "skipped"}</span>
               {:else}
-                {#if r.output?.trim().includes("\n")}<span class="chev" class:openc={open[r.session.id]}><ChevronRight size={12} /></span>{/if}
+                {#if r.output?.trim().includes("\n")}<span class={["chev", { openc: open[r.session.id] }]}><ChevronRight size={12} /></span>{/if}
                 <span class="mono">{r.exit != null && r.exit !== 0 ? `exit ${r.exit}: ` : ""}{firstLine(r.output) || "(no output)"}</span>
               {/if}
             </td>

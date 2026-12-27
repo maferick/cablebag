@@ -617,8 +617,8 @@
     {/if}
   </div>
   <div class="views" role="radiogroup" aria-label="Show">
-    <button role="radio" aria-checked={view === "servers"} class:on={view === "servers"} onclick={() => setView("servers")}>Servers</button>
-    <button role="radio" aria-checked={view === "web"} class:on={view === "web"} onclick={() => setView("web")}>
+    <button role="radio" aria-checked={view === "servers"} class={{ on: view === "servers" }} onclick={() => setView("servers")}>Servers</button>
+    <button role="radio" aria-checked={view === "web"} class={{ on: view === "web" }} onclick={() => setView("web")}>
       Web{#if webSessions.length}<span class="vcount">{webSessions.length}</span>{/if}
     </button>
   </div>
@@ -628,11 +628,10 @@
     </div>
   {:else}
   <div
-    class="tree"
+    class={["tree", { "drop-root": hint?.key === "root" }]}
     role="tree"
     tabindex="-1"
     onkeydown={treeKeys}
-    class:drop-root={hint?.key === "root"}
     data-dt="root"
     bind:this={treeEl}
     oncontextmenu={(e) => folderMenu(e, null)}
@@ -655,7 +654,7 @@
 {#snippet level(parent: string | null, depth: number)}
   {#each serverFolders(parent) as f (f.id)}
     {#if !q || hasMatch(f.id)}
-      {@const isOpen = !!q || open[f.id]}
+      {const isOpen = $derived(!!q || open[f.id])}
       <div
         class="row folder"
         role="treeitem"
@@ -670,7 +669,7 @@
         oncontextmenu={(e) => folderMenu(e, f)}
         onpointerdown={(e) => press(e, { kind: "folder", id: f.id }, f.name)}
       >
-        <span class="chev" class:open={isOpen}><ChevronRight size={13} /></span>
+        <span class={["chev", { open: isOpen }]}><ChevronRight size={13} /></span>
         {#if isOpen}<FolderOpen size={15} class="ficon" />{:else}<FolderIcon size={15} class="ficon" />{/if}
         <span class="name">{f.name}</span>
         {#if f.data?.browser_profile && f.data.browser_profile !== "none"}
@@ -687,12 +686,11 @@
   {/each}
   {@render pveFolders(parent, depth)}
   {#each childSessions(parent) as s (s.id)}
-    {@const k = kindInfo(s.kind)}
-    {@const live = liveState(s)}
-    {@const rk = reach.enabled ? reachKey(s) : null}
+    {const k = $derived(kindInfo(s.kind))}
+    {const live = $derived(liveState(s))}
+    {const rk = $derived(reach.enabled ? reachKey(s) : null)}
     <div
-      class="row session {live ? `open ${live}` : ''}"
-      class:selected={selected === s.id}
+      class={["row session", live && `open ${live}`, { selected: selected === s.id }]}
       role="treeitem"
       tabindex="0"
       aria-selected={selected === s.id}
@@ -706,13 +704,13 @@
       oncontextmenu={(e) => sessionMenu(e, s)}
       onpointerdown={(e) => press(e, { kind: "session", id: s.id }, s.name || s.host)}
     >
-      <span class="kicon" class:pending={!k.ready}>
+      <span class={["kicon", { pending: !k.ready }]}>
         <k.icon size={14} />
         {#if rk}<span class="reach {reach.results[rk]?.state ?? 'checking'}" title={reach.describe(rk)}></span>{/if}
       </span>
       <span class="name">{s.name || s.host}</span>
       {#if s.kind === "browser"}
-        {@const ident = app.withFolderDefaults(s).data?.browser_profile}
+        {const ident = $derived(app.withFolderDefaults(s).data?.browser_profile)}
         {#if ident && ident !== "none"}
           <span class="ident" title="Browser profile: {browserProfiles.name(ident)}">
             <span class="idot" style:background={browserProfiles.color(ident) ?? "var(--faint)"} aria-hidden="true"></span>{browserProfiles.name(ident)}
@@ -752,9 +750,9 @@
         <button class="add" title="Add a site" aria-label="Add a site" onclick={() => newSite(null)}><Plus size={12} /></button>
       </span>
       <span class="by" role="radiogroup" aria-label="Group the sites">
-        <button role="radio" aria-checked={webBy === "folder"} class:on={webBy === "folder"} onclick={() => setWebBy("folder")}>by folder</button>
-        <button role="radio" aria-checked={webBy === "site"} class:on={webBy === "site"} onclick={() => setWebBy("site")}>by site</button>
-        <button role="radio" aria-checked={webBy === "profile"} class:on={webBy === "profile"} onclick={() => setWebBy("profile")}>by profile</button>
+        <button role="radio" aria-checked={webBy === "folder"} class={{ on: webBy === "folder" }} onclick={() => setWebBy("folder")}>by folder</button>
+        <button role="radio" aria-checked={webBy === "site"} class={{ on: webBy === "site" }} onclick={() => setWebBy("site")}>by site</button>
+        <button role="radio" aria-checked={webBy === "profile"} class={{ on: webBy === "profile" }} onclick={() => setWebBy("profile")}>by profile</button>
       </span>
     </div>
     {#if webBy === "folder"}
@@ -788,7 +786,7 @@
 {/snippet}
 
 {#snippet webFolder(f: Folder, depth: number)}
-  {@const key = `web:${f.id}`}
+  {const key = $derived(`web:${f.id}`)}
   <div
     class="row folder"
     role="treeitem"
@@ -802,7 +800,7 @@
     data-drop={hintOf({ kind: "folder", id: f.id })}
     oncontextmenu={(e) => folderMenu(e, f)}
   >
-    <span class="chev" class:open={open[key]}><ChevronRight size={13} /></span>
+    <span class={["chev", { open: open[key] }]}><ChevronRight size={13} /></span>
     {#if open[key]}<FolderOpen size={15} class="ficon" />{:else}<FolderIcon size={15} class="ficon" />{/if}
     <span class="name">{f.name}</span>
     {#if f.data?.browser_profile && browserProfiles.get(f.data.browser_profile)}
@@ -831,7 +829,7 @@
     onclick={() => toggle(key)}
     onkeydown={(e) => e.key === "Enter" && toggle(key)}
   >
-    <span class="chev" class:open={open[key]}><ChevronRight size={13} /></span>
+    <span class={["chev", { open: open[key] }]}><ChevronRight size={13} /></span>
     {#if open[key]}<FolderOpen size={15} class="ficon" />{:else}<FolderIcon size={15} class="ficon" />{/if}
     <span class="name">{name}</span>
     {#if color}<span class="idot" style:background={color} aria-hidden="true"></span>{/if}
@@ -845,11 +843,10 @@
 {/snippet}
 
 {#snippet webRow(s: Session, depth: number, note = "")}
-  {@const live = liveState(s)}
-  {@const ident = app.withFolderDefaults(s).data?.browser_profile}
+  {const live = $derived(liveState(s))}
+  {const ident = $derived(app.withFolderDefaults(s).data?.browser_profile)}
   <div
-    class="row session {live ? `open ${live}` : ''}"
-    class:selected={selected === s.id}
+    class={["row session", live && `open ${live}`, { selected: selected === s.id }]}
     role="treeitem"
     tabindex="0"
     aria-selected={selected === s.id}
@@ -873,11 +870,11 @@
 
 {#snippet pveFolders(parent: string | null, depth: number)}
   {#each pveIn(parent) as src (src.id)}
-    {@const key = pveKey(src.id)}
-    {@const l = proxmox.listings[src.id]}
-    {@const guests = (l?.guests ?? []).filter(guestMatches)}
+    {const key = $derived(pveKey(src.id))}
+    {const l = $derived(proxmox.listings[src.id])}
+    {const guests = $derived((l?.guests ?? []).filter(guestMatches))}
     {#if !q || guests.length}
-      {@const isOpen = (!!q && guests.length > 0) || !!open[key]}
+      {const isOpen = $derived((!!q && guests.length > 0) || !!open[key])}
       <div
         class="row folder"
         role="treeitem"
@@ -893,7 +890,7 @@
         oncontextmenu={(e) => pveMenu(e, src)}
         onpointerdown={(e) => press(e, { kind: "pve", id: src.id }, src.name)}
       >
-        <span class="chev" class:open={isOpen}><ChevronRight size={13} /></span>
+        <span class={["chev", { open: isOpen }]}><ChevronRight size={13} /></span>
         <ServerCog size={15} class="ficon" />
         <span class="name">{src.name}</span>
         {#if l?.loading && !l.guests.length}
@@ -910,12 +907,10 @@
           </div>
         {/if}
         {#each guests as g (`${g.node}:${g.vmid}`)}
-          {@const gid = `${src.id}:${g.node}:${g.vmid}`}
-          {@const Icon = g.kind === "lxc" ? Boxes : isWindows(g) ? Monitor : Server}
+          {const gid = $derived(`${src.id}:${g.node}:${g.vmid}`)}
+          {const Icon = $derived(g.kind === "lxc" ? Boxes : isWindows(g) ? Monitor : Server)}
           <div
-            class="row session"
-            class:off={g.status !== "running"}
-            class:selected={selected === gid}
+            class={["row session", { off: g.status !== "running", selected: selected === gid }]}
             role="treeitem"
             tabindex="0"
             aria-selected={selected === gid}

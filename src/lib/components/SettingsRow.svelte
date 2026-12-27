@@ -7,7 +7,7 @@
   let { label = "", help = "", info = "", stack = false, children }: { label?: string; help?: string; info?: string; stack?: boolean; children: Snippet } = $props();
 </script>
 
-<div class="row" class:stack>
+<div class={["row", { stack }]}>
   {#if label || help}
     <div class="lbl">
       {#if label}<span class="name">{label}{#if info}<Info text={info} label={`More about ${label}`} />{/if}</span>{/if}

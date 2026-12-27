@@ -172,7 +172,7 @@
                 {/if}
               {/each}
               {#each m.notes ?? [] as n}
-                <div class="mnote" class:undone={n.undone}>
+                <div class={["mnote", { undone: n.undone }]}>
                   <span>{n.kind === "remembered" ? "Remembered" : "Forgot"} ({memory.label(n.memory)}): {n.memory.text}</span>
                   {#if !n.undone}<button class="link" onclick={() => assistant.undoNote(n)}>Undo</button>{:else}<span class="muted">undone</span>{/if}
                 </div>

@@ -80,18 +80,18 @@
 
 <footer class="status">
   <button class="item" title="Find an open tab" onclick={() => (app.paletteOpen = true)}>
-    <span class="dot" class:on={connected > 0}></span>{connected} connected
+    <span class={["dot", { on: connected > 0 }]}></span>{connected} connected
   </button>
   <button class="item" title="Port forwarding over SSH" onclick={() => app.toggleTool("tunnels", "Tunnels")}>
     <Waypoints size={13} />Tunnels: {running ? `${running} running` : "none"}
   </button>
-  <button class="item" class:warn={vault.status.configured && !vault.status.unlocked} title="Logins from your credential sources" onclick={vaultMenu}>
+  <button class={["item", { warn: vault.status.configured && !vault.status.unlocked }]} title="Logins from your credential sources" onclick={vaultMenu}>
     {#if vault.status.unlocked}<LockOpen size={13} />{:else}<Lock size={13} />{/if}Vault: {vaultWord}
   </button>
-  <button class="item" class:bad={!!sync.last?.error} title={sync.last?.error ? `Sync failed: ${sync.last.error}` : "Sessions synced through git"} onclick={syncMenu}>
+  <button class={["item", { bad: !!sync.last?.error }]} title={sync.last?.error ? `Sync failed: ${sync.last.error}` : "Sessions synced through git"} onclick={syncMenu}>
     <RefreshCw size={13} />Sync: {syncWord}
   </button>
-  <button class="item" class:on={app.filesOpen} title="Show or hide the remote files of this SSH tab (Ctrl+Shift+E). Whether they show when a session connects: Settings, General." onclick={() => (app.filesOpen = !app.filesOpen)}>
+  <button class={["item", { on: app.filesOpen }]} title="Show or hide the remote files of this SSH tab (Ctrl+Shift+E). Whether they show when a session connects: Settings, General." onclick={() => (app.filesOpen = !app.filesOpen)}>
     <FolderTree size={13} />Remote files: {app.filesOpen ? "shown" : "hidden"}
   </button>
   {#each transfers as t (t.tab + t.name)}
@@ -109,15 +109,14 @@
     </button>
   {/if}
   <button
-    class="item"
-    class:send={app.multiExec}
+    class={["item", { send: app.multiExec }]}
     disabled={!app.multiExec && !app.canSendToAll}
     title={app.multiExec || app.canSendToAll ? "Type into all connected terminals at once" : "Needs two or more connected terminals"}
     onclick={() => (app.multiExec = !app.multiExec)}
   >
     <Radio size={13} />Send to all: {app.multiExec ? "on" : "off"}
   </button>
-  <button class="item" class:rec={!!macros.recording} title={macros.recording ? "Stop recording and save the macro" : "Record what you type in this terminal as a macro"} onclick={toggleRecord}>
+  <button class={["item", { rec: !!macros.recording }]} title={macros.recording ? "Stop recording and save the macro" : "Record what you type in this terminal as a macro"} onclick={toggleRecord}>
     {#if macros.recording}<CircleStop size={13} />Recording: stop{:else}<Circle size={13} />Record{/if}
   </button>
   <button class="item" title="Interface size (Ctrl+Shift+plus and minus)" onclick={() => app.openSettings("general")}>

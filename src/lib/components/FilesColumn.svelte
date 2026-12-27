@@ -42,8 +42,7 @@
   </aside>
 {:else}
   <button
-    class="strip"
-    class:idle={!ssh}
+    class={["strip", { idle: !ssh }]}
     title={ssh ? "Show the remote files of this SSH tab (Ctrl+Shift+E)" : "Remote files: open an SSH tab to browse its files here"}
     onclick={() => (ssh ? (app.filesOpen = true) : app.notify("Open an SSH session to browse its files here."))}
   >

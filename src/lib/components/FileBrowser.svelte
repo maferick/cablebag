@@ -262,8 +262,7 @@
     <button class="icon-btn" title="Refresh" aria-label="Refresh" onclick={() => load(path)}><RefreshCw size={15} class={loading ? "spin" : ""} /></button>
     {#if besideTerminal}
       <button
-        class="icon-btn"
-        class:active={termFolders.follow && !termFolders.unknown[tab.id]}
+        class={["icon-btn", { active: termFolders.follow && !termFolders.unknown[tab.id] }]}
         aria-pressed={termFolders.follow}
         title={termFolders.unknown[tab.id]
           ? "This server does not tell which folder its terminal is in (Linux servers do), so the files cannot follow it"
@@ -282,7 +281,7 @@
     <button class="icon-btn" title="New folder" aria-label="New folder" onclick={mkdir}><FolderPlus size={15} /></button>
     <button class="icon-btn" title="New file" aria-label="New file" onclick={newFile}><FilePlus size={15} /></button>
     <button class="icon-btn" title="Delete selected" aria-label="Delete selected" onclick={() => remove()} disabled={!selected.size}><Trash2 size={15} /></button>
-    <button class="icon-btn" class:active={showHidden} title={showHidden ? "Hide dot files" : "Show dot files"} aria-label={showHidden ? "Hide dot files" : "Show dot files"} onclick={() => (showHidden = !showHidden)}>
+    <button class={["icon-btn", { active: showHidden }]} title={showHidden ? "Hide dot files" : "Show dot files"} aria-label={showHidden ? "Hide dot files" : "Show dot files"} onclick={() => (showHidden = !showHidden)}>
       {#if showHidden}<Eye size={15} />{:else}<EyeOff size={15} />{/if}
     </button>
   </div>
@@ -298,8 +297,7 @@
   <div class="list" role="listbox" tabindex="-1" aria-label="Remote files">
     {#each visible as e (e.path)}
       <div
-        class="row"
-        class:sel={selected.has(e.path)}
+        class={["row", { sel: selected.has(e.path) }]}
         role="option"
         tabindex="0"
         aria-selected={selected.has(e.path)}
@@ -310,7 +308,7 @@
         onauxclick={(ev) => ev.button === 1 && pastePath(e)}
         oncontextmenu={(ev) => rowMenu(ev, e)}
       >
-        <span class="ic" class:dir={e.is_dir}>
+        <span class={["ic", { dir: e.is_dir }]}>
           {#if e.is_link}<FileSymlink size={14} />{:else if e.is_dir}<Folder size={14} />{:else}<File size={14} />{/if}
         </span>
         <span class="nm">{e.name}</span>

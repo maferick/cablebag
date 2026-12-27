@@ -124,8 +124,8 @@
     {:else}
       <div class="tasks">
         {#each tasks as t (t.upid)}
-          <button class="trow" class:bad={t.status && t.status !== "OK"} onclick={() => showLog(t)}>
-            <span class="chev" class:open={openTask === t.upid}><ChevronRight size={12} /></span>
+          <button class={["trow", { bad: t.status && t.status !== "OK" }]} onclick={() => showLog(t)}>
+            <span class={["chev", { open: openTask === t.upid }]}><ChevronRight size={12} /></span>
             <span class="tk">{KIND[t.kind] ?? t.kind}{t.id ? ` ${t.id}` : ""}</span>
             <span class="muted small">{t.node}</span>
             <span class="muted small">{t.user}</span>

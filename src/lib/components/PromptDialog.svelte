@@ -49,7 +49,7 @@
       {#if f.kind === "choice"}
         <div class="choices" role="radiogroup" aria-label={f.label}>
           {#each f.value as o (o.id)}
-            <label class="choice" class:on={values[f.name] === o.id}>
+            <label class={["choice", { on: values[f.name] === o.id }]}>
               <input type="radio" name={f.name} value={o.id} bind:group={values[f.name]} />
               <span>{o.label}</span>
             </label>
@@ -71,7 +71,7 @@
   </form>
   {#snippet footer()}
     {#each [...req.buttons].reverse() as b}
-      <button class="btn" class:primary={b.style === "primary"} class:danger={b.style === "danger"} onclick={() => answer(b.id)}>{b.label}</button>
+      <button class={["btn", { primary: b.style === "primary", danger: b.style === "danger" }]} onclick={() => answer(b.id)}>{b.label}</button>
     {/each}
   {/snippet}
 </Modal>

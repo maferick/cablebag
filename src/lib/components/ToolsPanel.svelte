@@ -10,8 +10,8 @@
   <section>
     {#each TOOLS as t}
       <!-- As the Settings and Tunnels buttons: a second press closes the tool and goes back to where you were. -->
-      {@const shown = app.active?.type === "tool" && app.active.tool === t.id}
-      <button class="tool" class:on={shown} aria-pressed={shown} onclick={() => app.toggleTool(t.id, t.name)} title={shown ? `Close ${t.name}` : t.description}>
+      {const shown = $derived(app.active?.type === "tool" && app.active.tool === t.id)}
+      <button class={["tool", { on: shown }]} aria-pressed={shown} onclick={() => app.toggleTool(t.id, t.name)} title={shown ? `Close ${t.name}` : t.description}>
         <t.icon size={15} />
         <span>{t.name}</span>
         {#if t.id === "tunnels" && runningTunnels}<em class="live">{runningTunnels} running</em>{/if}

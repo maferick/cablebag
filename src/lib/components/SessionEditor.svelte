@@ -175,8 +175,7 @@
       <div class="ghead">{g.name}</div>
       {#each g.kinds as kk}
         <button
-          class="type"
-          class:on={!proxmoxMode && s.kind === kk.id}
+          class={["type", { on: !proxmoxMode && s.kind === kk.id }]}
           role="radio"
           aria-checked={!proxmoxMode && s.kind === kk.id}
           onclick={() => {
@@ -191,7 +190,7 @@
     {/each}
     {#if isNew}
       <div class="ghead">Source</div>
-      <button class="type" class:on={proxmoxMode} role="radio" aria-checked={proxmoxMode} onclick={() => (proxmoxMode = true)}>
+      <button class={["type", { on: proxmoxMode }]} role="radio" aria-checked={proxmoxMode} onclick={() => (proxmoxMode = true)}>
         <ServerCog size={15} />
         <span class="tl">Proxmox server<em>Its machines as a live folder</em></span>
       </button>
@@ -213,7 +212,7 @@
   <div class="form">
     {@render part("basic")}
     {#each more as [id, title] (id)}
-      <section class="fold" class:open={open[id]}>
+      <section class={["fold", { open: open[id] }]}>
         <button class="fh" aria-expanded={!!open[id]} onclick={() => (open[id] = !open[id])}>
           <span class="chev"><ChevronRight size={14} /></span>{title}
         </button>

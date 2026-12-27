@@ -470,15 +470,19 @@
       <div class="stage" bind:this={stage}>
         {#if ready}
           {#each app.tabs as t (t.id)}
-            {@const r = paneOf(t)}
-            {@const shown = !!r}
+            {const r = $derived(paneOf(t))}
+            {const shown = $derived(!!r)}
             <div
-              class="cell"
-              class:pane={headed}
-              class:focused={headed && app.activeId === t.id}
-              class:splitfocus={!tiling && app.split !== "1" && app.activeId === t.id}
-              class:target={!!dragging && dragging !== t.id}
-              class:droptarget={dropTarget === t.id}
+              class={[
+                "cell",
+                {
+                  pane: headed,
+                  focused: headed && app.activeId === t.id,
+                  splitfocus: !tiling && app.split !== "1" && app.activeId === t.id,
+                  target: !!dragging && dragging !== t.id,
+                  droptarget: dropTarget === t.id,
+                },
+              ]}
               style={cellStyle(r)}
               role="presentation"
               data-dt="pane:{t.id}"
@@ -505,7 +509,7 @@
                   <button class="icon-btn" title="Close" aria-label="Close" onclick={() => app.closeTab(t.id)}><X size={13} /></button>
                 </div>
               {/if}
-              <div class="body" class:headed={headed && shown && !barred(t)}>
+              <div class={["body", { headed: headed && shown && !barred(t) }]}>
                 {#if t.type === "home"}
                   {#if shown}<HomeView />{/if}
                 {:else if t.type === "terminal"}
@@ -603,7 +607,7 @@
   {#key app.folderEditing.id}<FolderSettings folder={app.folderEditing} />{/key}
 {/if}
 {#if app.proxmoxEditing}
-  {@const p = app.proxmoxEditing}
+  {const p = $derived(app.proxmoxEditing)}
   <Modal title={p === "new" ? "Add a Proxmox server" : `Edit ${p.name}`} width={700} onclose={() => (app.proxmoxEditing = null)}>
     <ProxmoxSettings only={p} onDone={() => (app.proxmoxEditing = null)} />
   </Modal>
@@ -619,8 +623,8 @@
   <AskDialog />
 {/if}
 {#if app.toast}
-  {@const t = app.toast}
-  <div class="toast" class:error={t.kind === "error"} role="status">
+  {const t = $derived(app.toast)}
+  <div class={["toast", { error: t.kind === "error" }]} role="status">
     {t.text}
     {#if t.kind === "error"}
       <button class="report" title="Tell the makers of Cablebag about this message" onclick={() => app.openReport(t.text)}>Report</button>
