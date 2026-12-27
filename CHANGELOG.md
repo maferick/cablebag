@@ -6,6 +6,13 @@ installs it and starts Cablebag again. Every version is also on the
 
 ---
 
+## 0.21.8 · not released yet
+
+- The installer no longer leaves an empty Cablebag folder in Program Files when a copy installed for you only
+  updates. An empty one left by an earlier update is removed.
+- Updated the parts Cablebag is built on, among them the database library (rusqlite 0.44), the TLS library
+  (rustls), tokio, Svelte and the icons.
+
 ## 0.21.7 · 14 December 2026
 
 - **Security: SSH is better protected against a malicious server.** The SSH library (russh 0.66) has several

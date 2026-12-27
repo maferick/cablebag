@@ -10,7 +10,9 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     ignore:
-      # windows-future 0.100 needs the windows crate at 0.100 too, which Tauri does not use yet.
+      # These have to be the versions Tauri's web view library (webview2-com) uses, which is windows 0.62 for now.
+      - dependency-name: windows
+        update-types: ["version-update:semver-major"]
       - dependency-name: windows-future
         update-types: ["version-update:semver-major"]
     groups:

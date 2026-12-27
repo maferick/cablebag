@@ -15,10 +15,16 @@
     ReadRegStr $R1 HKLM "${UNINSTKEY}" "InstallLocation"
     ${If} $R0 != ""
     ${AndIf} $R1 == ""
+      ; The installer already made and entered the folder in Program Files; a folder in use cannot be removed.
+      SetOutPath $TEMP
       RMDir $INSTDIR
       Call MultiUser.InstallMode.CurrentUser
       SetOutPath $INSTDIR
     ${EndIf}
+  ${EndIf}
+  ; The update to 0.21.5 or later could leave that folder behind, empty. RMDir only removes an empty folder.
+  ${If} $MultiUser.InstallMode == "CurrentUser"
+    RMDir "$PROGRAMFILES64\${PRODUCTNAME}"
   ${EndIf}
 
   ; A Remote Desktop helper left running would keep cablebag-rdp.exe locked, so the installer stops this user's
