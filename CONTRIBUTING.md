@@ -58,18 +58,25 @@ On Windows you need:
 - [Rust](https://rustup.rs/) (stable);
 - [Node.js](https://nodejs.org/) (LTS);
 - the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), for the Remote Desktop helper;
-- the Visual Studio C++ build tools (the "Desktop development with C++" workload), which Rust needs on Windows.
+- the Visual Studio C++ build tools (the "Desktop development with C++" workload), which Rust needs on Windows;
+- [7-Zip](https://www.7-zip.org), to unpack the X server.
 
 On Linux you need Rust, Node.js and the WebKitGTK 4.1 development packages (the list is in
-[ci.yml](.github/workflows/ci.yml)); the Remote Desktop helper is skipped there.
+[ci.yml](.github/workflows/ci.yml)); the Remote Desktop helper is skipped there, so there are
+no Remote Desktop tabs.
 
 Then, in the repository folder:
 
 ```
 npm install
 npm run build:rdp      # builds the Remote Desktop helper once; the app build expects it to exist
+npm run build:xserver  # fetches and unpacks the X server (VcXsrv) once
 npm run tauri dev      # runs Cablebag from source
 ```
+
+A copy run from source uses the same data folder as an installed Cablebag (`%APPDATA%\Cablebag`), unless you set
+`CABLEBAG_DATA_DIR` to another folder. Give it a folder of its own, and never run it on the same data while the
+installed Cablebag is open.
 
 `npm run tauri build` makes the installer in `src-tauri/target/release/bundle/nsis` on Windows, and a deb and
 an AppImage on Linux. A build of your own does not carry the Cablebag update signature, so official updates are
