@@ -6,7 +6,7 @@ installs it and starts Cablebag again. Every version is also on the
 
 ---
 
-## 0.21.8 · not released yet
+## 0.21.8 · 27 December 2026
 
 - The installer no longer leaves an empty Cablebag folder in Program Files when a copy installed for you only
   updates. An empty one left by an earlier update is removed.
