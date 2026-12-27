@@ -36,7 +36,7 @@ beyond the cost of providing it: ask in an issue at https://github.com/maferick/
 | @jridgewell/resolve-uri (JavaScript) | 3.1.2 | MIT | https://www.npmjs.com/package/@jridgewell/resolve-uri |
 | @jridgewell/sourcemap-codec (JavaScript) | 1.6.0 | MIT | https://www.npmjs.com/package/@jridgewell/sourcemap-codec |
 | @jridgewell/trace-mapping (JavaScript) | 0.3.31 | MIT | https://www.npmjs.com/package/@jridgewell/trace-mapping |
-| @lucide/svelte (JavaScript) | 1.87.0 | ISC | https://www.npmjs.com/package/@lucide/svelte |
+| @lucide/svelte (JavaScript) | 1.94.0 | ISC | https://www.npmjs.com/package/@lucide/svelte |
 | @sveltejs/acorn-typescript (JavaScript) | 1.0.13 | MIT | https://www.npmjs.com/package/@sveltejs/acorn-typescript |
 | @tauri-apps/api (JavaScript) | 2.13.0 | Apache-2.0 OR MIT | https://www.npmjs.com/package/@tauri-apps/api |
 | @tauri-apps/plugin-dialog (JavaScript) | 2.9.0 | MIT OR Apache-2.0 | https://www.npmjs.com/package/@tauri-apps/plugin-dialog |
@@ -58,7 +58,7 @@ beyond the cost of providing it: ask in an issue at https://github.com/maferick/
 | is-reference (JavaScript) | 3.0.3 | MIT | https://www.npmjs.com/package/is-reference |
 | locate-character (JavaScript) | 3.0.0 | MIT | https://www.npmjs.com/package/locate-character |
 | magic-string (JavaScript) | 0.30.21 | MIT | https://www.npmjs.com/package/magic-string |
-| svelte (JavaScript) | 5.60.1 | MIT | https://www.npmjs.com/package/svelte |
+| svelte (JavaScript) | 5.61.1 | MIT | https://www.npmjs.com/package/svelte |
 | zimmerframe (JavaScript) | 1.1.5 | MIT | https://www.npmjs.com/package/zimmerframe |
 | adler2 (Rust) | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | https://github.com/oyvindln/adler2 |
 | aead (Rust) | 0.5.2 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
@@ -252,7 +252,7 @@ beyond the cost of providing it: ask in an issue at https://github.com/maferick/
 | lazy-regex (Rust) | 3.6.2 | MIT | https://github.com/Canop/lazy-regex |
 | lazy-regex-proc_macros (Rust) | 3.6.2 | MIT | https://github.com/Canop/lazy-regex/tree/main/src/proc_macros |
 | libc (Rust) | 0.2.191 | MIT OR Apache-2.0 | https://github.com/rust-lang/libc |
-| libsqlite3-sys (Rust) | 0.40.0 | MIT | https://github.com/rusqlite/rusqlite |
+| libsqlite3-sys (Rust) | 0.41.0 | MIT | https://github.com/rusqlite/rusqlite |
 | litemap (Rust) | 0.8.3 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | lock_api (Rust) | 0.4.14 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
 | lock_api (Rust) | 0.5.0 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
@@ -339,14 +339,14 @@ beyond the cost of providing it: ask in an issue at https://github.com/maferick/
 | rfd (Rust) | 0.18.0 | MIT | https://github.com/PolyMeilex/rfd |
 | ring (Rust) | 0.17.14 | Apache-2.0 AND ISC | https://github.com/briansmith/ring |
 | rsa (Rust) | 0.10.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/RSA |
-| rusqlite (Rust) | 0.43.0 | MIT | https://github.com/rusqlite/rusqlite |
+| rusqlite (Rust) | 0.44.0 | MIT | https://github.com/rusqlite/rusqlite |
 | russh (Rust) | 0.66.1 | Apache-2.0 | https://github.com/warp-tech/russh |
 | russh-cryptovec (Rust) | 0.66.0 | Apache-2.0 | https://github.com/warp-tech/russh |
 | russh-sftp (Rust) | 3.0.1 | Apache-2.0 | https://github.com/AspectUnk/russh-sftp |
 | russh-util (Rust) | 0.66.0 | Apache-2.0 | https://github.com/warp-tech/russh |
 | rustc_version (Rust) | 0.4.1 | MIT OR Apache-2.0 | https://github.com/djc/rustc-version-rs |
 | rustc-hash (Rust) | 2.1.3 | Apache-2.0 OR MIT | https://github.com/rust-lang/rustc-hash |
-| rustls (Rust) | 0.23.48 | Apache-2.0 OR ISC OR MIT | https://github.com/rustls/rustls |
+| rustls (Rust) | 0.23.49 | Apache-2.0 OR ISC OR MIT | https://github.com/rustls/rustls |
 | rustls-pki-types (Rust) | 1.15.1 | MIT OR Apache-2.0 | https://github.com/rustls/pki-types |
 | rustls-platform-verifier (Rust) | 0.7.1 | MIT OR Apache-2.0 | https://github.com/rustls/rustls-platform-verifier |
 | rustls-webpki (Rust) | 0.103.16 | ISC | https://github.com/rustls/webpki |
@@ -392,7 +392,7 @@ beyond the cost of providing it: ask in an issue at https://github.com/maferick/
 | slab (Rust) | 0.4.12 | MIT | https://github.com/tokio-rs/slab |
 | smallvec (Rust) | 1.16.3 | MIT OR Apache-2.0 | https://github.com/servo/rust-smallvec |
 | smoltcp (Rust) | 0.14.0 | 0BSD | https://github.com/smoltcp-rs/smoltcp.git |
-| socket2 (Rust) | 0.6.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/socket2 |
+| socket2 (Rust) | 0.6.7 | MIT OR Apache-2.0 | https://github.com/rust-lang/socket2 |
 | spki (Rust) | 0.8.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
 | sponge-cursor (Rust) | 0.1.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
 | ssh-cipher (Rust) | 0.4.0-rc.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/SSH |
@@ -435,7 +435,7 @@ beyond the cost of providing it: ask in an issue at https://github.com/maferick/
 | time-core (Rust) | 0.1.9 | MIT OR Apache-2.0 | https://github.com/time-rs/time |
 | time-macros (Rust) | 0.2.32 | MIT OR Apache-2.0 | https://github.com/time-rs/time |
 | tinystr (Rust) | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
-| tokio (Rust) | 1.54.1 | MIT | https://github.com/tokio-rs/tokio |
+| tokio (Rust) | 1.54.2 | MIT | https://github.com/tokio-rs/tokio |
 | tokio-macros (Rust) | 2.7.2 | MIT | https://github.com/tokio-rs/tokio |
 | tokio-native-tls (Rust) | 0.3.1 | MIT | https://github.com/tokio-rs/tls |
 | tokio-rustls (Rust) | 0.26.6 | MIT OR Apache-2.0 | https://github.com/rustls/tokio-rustls |
@@ -491,14 +491,14 @@ beyond the cost of providing it: ask in an issue at https://github.com/maferick/
 | windows-future (Rust) | 0.3.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-implement (Rust) | 0.60.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-interface (Rust) | 0.59.3 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
-| windows-link (Rust) | 0.100.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
+| windows-link (Rust) | 0.101.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-link (Rust) | 0.2.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-numerics (Rust) | 0.3.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
-| windows-registry (Rust) | 0.100.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
+| windows-registry (Rust) | 0.101.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-registry (Rust) | 0.6.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
-| windows-result (Rust) | 0.100.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
+| windows-result (Rust) | 0.101.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-result (Rust) | 0.4.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
-| windows-strings (Rust) | 0.100.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
+| windows-strings (Rust) | 0.101.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-strings (Rust) | 0.5.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-sys (Rust) | 0.52.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | windows-sys (Rust) | 0.61.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
