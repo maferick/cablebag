@@ -167,7 +167,7 @@
 <SettingsSection title="What it may do by itself" desc="For every server and screen it works on." find="mode ask free dangerous protected folders always allowed rules snapshot limits commands minutes">
   <div class="modes" role="radiogroup" aria-label="What the assistant may do by itself">
     {#each [{ id: "ask", name: "Read by itself, ask before every change", help: "Looking around (status, logs, listings) runs at once. Anything that changes something waits for Run it, Always or Refuse." }, { id: "free", name: "Do what is needed, ask only before dangerous commands", help: "Changes, root and actions on a screen run without asking. Dangerous commands, such as rm -rf / or wiping a disk, still wait for you." }] as m}
-      <label class="mode" class:on={assistant.mode === m.id}>
+      <label class={["mode", { on: assistant.mode === m.id }]}>
         <input type="radio" name="ai-mode" value={m.id} checked={assistant.mode === m.id} onchange={() => app.setSetting("ai.mode", m.id)} />
         <span><span class="name">{m.name}</span><span class="help">{m.help}</span></span>
       </label>

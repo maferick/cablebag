@@ -74,7 +74,7 @@
 <svelte:window onkeydown={onKey} />
 
 <div class="backdrop" role="presentation">
-  <div class="modal" class:warning style:width="{width}px" role="dialog" aria-modal="true" aria-label={title} tabindex="-1" bind:this={box}>
+  <div class={["modal", { warning }]} style:width="{width}px" role="dialog" aria-modal="true" aria-label={title} tabindex="-1" bind:this={box}>
     <header>
       <h2>{title}</h2>
       {#if onclose}

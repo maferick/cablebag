@@ -252,10 +252,10 @@
 </script>
 
 <div class="browser" style:display={visible ? "flex" : "none"}>
-  <div class="bar" class:profiled={!!profile} style:--pc={profile?.color}>
+  <div class={["bar", { profiled: !!profile }]} style:--pc={profile?.color}>
     <button class="icon-btn" title="Back" aria-label="Back" onclick={() => go("back")}><ArrowLeft size={15} /></button>
     <button class="icon-btn" title="Forward" aria-label="Forward" onclick={() => go("forward")}><ArrowRight size={15} /></button>
-    <button class="icon-btn" class:spin={loading} title="Reload" aria-label="Reload" onclick={() => go("reload")}><RotateCw size={15} /></button>
+    <button class={["icon-btn", { spin: loading }]} title="Reload" aria-label="Reload" onclick={() => go("reload")}><RotateCw size={15} /></button>
     <form
       class="addr"
       onsubmit={(e) => {
@@ -282,7 +282,7 @@
   </div>
   <!-- A stripe in the profile's colour down the left of the page, continuing the one beside the address bar, so its
        identity shows wherever you look without walling panes of one profile into one block. -->
-  <div class="frame" class:profiled={!!profile} style:--pc={profile?.color}>
+  <div class={["frame", { profiled: !!profile }]} style:--pc={profile?.color}>
     <div class="area" bind:this={area}>
       {#if error}
         <div class="state"><p>{error}</p></div>

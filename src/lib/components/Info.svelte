@@ -7,7 +7,7 @@
   let open = $state(false);
 </script>
 
-<button class="info" class:open type="button" title={text} aria-label={label} aria-expanded={open} onclick={() => (open = !open)}><Info size={12} /></button>
+<button class={["info", { open }]} type="button" title={text} aria-label={label} aria-expanded={open} onclick={() => (open = !open)}><Info size={12} /></button>
 {#if open}<span class="text">{text}</span>{/if}
 
 <style>

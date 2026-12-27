@@ -76,7 +76,7 @@
 </script>
 
 {#if sync.last}
-  <p class="state" class:bad={!!sync.last.error}>{when(sync.last.at)}: {sync.summary(sync.last)}</p>
+  <p class={["state", { bad: !!sync.last.error }]}>{when(sync.last.at)}: {sync.summary(sync.last)}</p>
   {#if sync.last.conflict_list?.length}
     <div class="conflicts">
       <p>Changed on this PC and on another one since the last sync. The version named here is kept; change the item again if the other one was right.</p>

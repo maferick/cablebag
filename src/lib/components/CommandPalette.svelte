@@ -325,7 +325,7 @@
   }}
 />
 
-<div class="search" class:open={app.paletteOpen} bind:this={box}>
+<div class={["search", { open: app.paletteOpen }]} bind:this={box}>
   <Search size={14} />
   <input
     bind:this={input}
@@ -348,8 +348,7 @@
           <div class="head">{it.group === "Sessions" ? "Recent sessions" : it.group}</div>
         {/if}
         <button
-          class="row"
-          class:on={i === index}
+          class={["row", { on: i === index }]}
           role="option"
           aria-selected={i === index}
           onmousemove={() => (index = i)}

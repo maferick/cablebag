@@ -8,7 +8,7 @@
 <div class="item">
   {#if mark}<span class="mark">{@render mark()}</span>{/if}
   <div class="txt">
-    <div class="name" class:mono>{name}</div>
+    <div class={["name", { mono }]}>{name}</div>
     {#if detail}<div class="detail" title={detail}>{detail}</div>{/if}
   </div>
   {#if actions}<div class="acts">{@render actions()}</div>{/if}

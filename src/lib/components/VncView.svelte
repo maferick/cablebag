@@ -152,7 +152,7 @@
     <button class="btn small" onclick={() => app.restart(tab.id)} title="Connect again"><RotateCw size={14} /><span class="lbl">Reconnect</span></button>
     {#if paneEnd}{@render paneEnd(tab)}{/if}
   </div>
-  <div class="area" class:fit bind:this={area}>
+  <div class={["area", { fit }]} bind:this={area}>
     <canvas
       bind:this={canvas}
       data-screen={tab.id}

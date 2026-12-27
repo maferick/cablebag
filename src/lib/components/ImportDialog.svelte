@@ -59,8 +59,8 @@
     <p class="muted lead">Each source gets its own folder. Importing again updates those sessions instead of adding copies; the other program is not changed.</p>
     <div class="list" role="radiogroup" aria-label="Import from">
       {#each sources as s (s.id)}
-        {@const none = s.found === 0}
-        <div class="src" class:on={chosen === s.id} class:none role="radio" aria-checked={chosen === s.id} tabindex="0" onclick={() => (chosen = s.id)} onkeydown={(e) => e.key === "Enter" && (chosen = s.id)}>
+        {const none = $derived(s.found === 0)}
+        <div class={["src", { on: chosen === s.id, none }]} role="radio" aria-checked={chosen === s.id} tabindex="0" onclick={() => (chosen = s.id)} onkeydown={(e) => e.key === "Enter" && (chosen = s.id)}>
           <span class="tick">{#if chosen === s.id}<Check size={14} />{/if}</span>
           <span class="txt">
             <span class="nm">{s.name}</span>
@@ -70,7 +70,7 @@
             {/if}
           </span>
           {#if s.found !== null}
-            <span class="count" class:zero={none}>{none ? "none on this PC" : `${s.found} found`}</span>
+            <span class={["count", { zero: none }]}>{none ? "none on this PC" : `${s.found} found`}</span>
           {/if}
           {#if s.extensions.length}
             <button class="btn" onclick={(e) => { e.stopPropagation(); browse(s); }}><FolderOpen size={14} /> Choose</button>
@@ -86,7 +86,7 @@
     </p>
     <ul>
       {#each Object.entries(report.by_kind) as [kind, n]}
-        {@const k = kindInfo(kind)}
+        {const k = $derived(kindInfo(kind))}
         <li><k.icon size={14} /> {k.label}: {n}</li>
       {/each}
     </ul>

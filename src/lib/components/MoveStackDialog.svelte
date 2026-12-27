@@ -278,7 +278,7 @@
   {#if rows}
     <ul class="report">
       {#each rows as r}
-        {@const I = icon[r.level]}
+        {const I = $derived(icon[r.level])}
         <li class={r.level}><I size={15} /><div><span class="mono">{r.text}</span>{#if r.detail}<span class="muted small">{r.detail}</span>{/if}</div></li>
       {/each}
     </ul>

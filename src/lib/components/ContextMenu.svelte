@@ -61,8 +61,7 @@
         <div class="sep"></div>
       {:else}
         <button
-          class="item"
-          class:danger={item.danger}
+          class={["item", { danger: item.danger }]}
           disabled={item.disabled}
           role="menuitem"
           onclick={() => {

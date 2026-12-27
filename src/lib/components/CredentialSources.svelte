@@ -148,7 +148,7 @@
 {/if}
 
 <SettingsSection title="At start" find="windows hello remember unlock start ask">
-  {@const account = windows ? "Windows" : "user"}
+  {const account = $derived(windows ? "Windows" : "user")}
   <SettingsRow
     label="Remember the unlock on this PC"
     help={app.settings["vault.unlock"] === "password"

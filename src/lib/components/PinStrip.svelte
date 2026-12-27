@@ -49,17 +49,21 @@
 
 <nav class="strip" aria-label="Pinned sites">
   {#each pins.list as p (p.id)}
-    {@const t = pins.tab(p)}
-    {@const name = label(p)}
-    {@const color = p.profile === SHARED ? undefined : browserProfiles.color(p.profile)}
-    {@const who = p.profile === SHARED ? "" : ` (${browserProfiles.name(p.profile)})`}
-    {@const icon = pins.icon(p)}
+    {const t = $derived(pins.tab(p))}
+    {const name = $derived(label(p))}
+    {const color = $derived(p.profile === SHARED ? undefined : browserProfiles.color(p.profile))}
+    {const who = $derived(p.profile === SHARED ? "" : ` (${browserProfiles.name(p.profile)})`)}
+    {const icon = $derived(pins.icon(p))}
     <button
-      class="pin"
-      class:active={t && app.activeId === t.id}
-      class:asleep={!t}
-      class:dragging={dragging === p.id}
-      class:before={dragging && before === p.id && dragging !== p.id}
+      class={[
+        "pin",
+        {
+          active: t && app.activeId === t.id,
+          asleep: !t,
+          dragging: dragging === p.id,
+          before: dragging && before === p.id && dragging !== p.id,
+        },
+      ]}
       data-dt="pin:{p.id}"
       title="{name}{who}{t?.unread ? `, ${t.unread} unread` : ''}"
       aria-label="{name}{who}{t?.unread ? `, ${t.unread} unread` : ''}"
@@ -77,7 +81,7 @@
     </button>
   {/each}
   <!-- Dropping below the last pin moves a pin to the end. -->
-  <div class="end" class:before={dragging && before === "end"} role="presentation" data-dt="pin-end"></div>
+  <div class={["end", { before: dragging && before === "end" }]} role="presentation" data-dt="pin-end"></div>
 </nav>
 
 <style>

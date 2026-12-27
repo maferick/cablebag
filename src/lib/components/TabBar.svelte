@@ -131,8 +131,7 @@
 
 <div class="top">
   <button
-    class="icon-btn side"
-    class:on={app.settings["ui.sidebar"]}
+    class={["icon-btn side", { on: app.settings["ui.sidebar"] }]}
     title={app.settings["ui.sidebar"] ? "Hide the sessions" : "Show the sessions"} aria-label={app.settings["ui.sidebar"] ? "Hide the sessions" : "Show the sessions"}
     onclick={() => app.setSetting("ui.sidebar", !app.settings["ui.sidebar"])}
   >
@@ -140,11 +139,10 @@
   </button>
   <div class="tabs" role="tablist" tabindex="-1" onkeydown={tabKeys}>
     {#each shown as t (t.id)}
-      {@const Icon = iconOf(t)}
-      {@const favicon = t.type === "browser" ? (t.icon ?? pins.siteIcon(t.session?.id)) : undefined}
+      {const Icon = $derived(iconOf(t))}
+      {const favicon = $derived(t.type === "browser" ? (t.icon ?? pins.siteIcon(t.session?.id)) : undefined)}
       <div
-        class="tab"
-        class:active={t.id === app.activeId}
+        class={["tab", { active: t.id === app.activeId }]}
         role="tab"
         tabindex="0"
         aria-selected={t.id === app.activeId}

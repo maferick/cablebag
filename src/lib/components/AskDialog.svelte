@@ -58,7 +58,7 @@
   {/if}
   {#snippet footer()}
     <button class="btn" onclick={() => ask.answer(typed ? null : false)}>Cancel</button>
-    <button class="btn" class:primary={!req.danger} class:danger={req.danger} bind:this={okButton} onclick={ok}>{req.okLabel}</button>
+    <button class={["btn", { primary: !req.danger, danger: req.danger }]} bind:this={okButton} onclick={ok}>{req.okLabel}</button>
   {/snippet}
 </Modal>
 

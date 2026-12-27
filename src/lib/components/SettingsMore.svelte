@@ -12,7 +12,7 @@
 
 <div class="more">
   <button type="button" class="toggle" aria-expanded={open} onclick={() => (open = !open)}>
-    <span class="chev" class:open><ChevronRight size={13} /></span>{label}
+    <span class={["chev", { open }]}><ChevronRight size={13} /></span>{label}
   </button>
   {#if open}<div class="body">{@render children()}</div>{/if}
 </div>

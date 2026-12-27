@@ -74,10 +74,10 @@
 <Modal title="New stack" width={980} {onclose}>
   <div class="grid">
     <nav class="tpl" aria-label="Start from">
-      <button class="item" class:on={chosen === ""} onclick={() => pick(null)}><FilePlus size={14} /> <span>Empty</span></button>
+      <button class={["item", { on: chosen === "" }]} onclick={() => pick(null)}><FilePlus size={14} /> <span>Empty</span></button>
       {#if templates.list.length}<div class="head">Templates</div>{/if}
       {#each templates.list as t (t.id)}
-        <div class="item" class:on={chosen === t.id} role="button" tabindex="0" onclick={() => pick(t)} onkeydown={(e) => e.key === "Enter" && pick(t)}>
+        <div class={["item", { on: chosen === t.id }]} role="button" tabindex="0" onclick={() => pick(t)} onkeydown={(e) => e.key === "Enter" && pick(t)}>
           <Layers size={14} />
           <span class="nm" title={t.description ?? t.name}>{t.name}</span>
           <button class="icon-btn del" title="Delete template" aria-label={`Delete template ${t.name}`} onclick={(e) => { e.stopPropagation(); removeTemplate(t); }}><Trash2 size={13} /></button>

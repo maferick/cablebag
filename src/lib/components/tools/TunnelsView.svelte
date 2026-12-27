@@ -101,8 +101,8 @@
   {:else}
     <div class="tlist">
       {#each tunnels.list as t (t.id)}
-        {@const st = tunnels.status[t.id]}
-        {@const state = tunnels.state(t.id)}
+        {const st = $derived(tunnels.status[t.id])}
+        {const state = $derived(tunnels.state(t.id))}
         <div class="tcard">
           <div class="thead">
             <span class="smark {MARK[state]}"></span>
@@ -139,7 +139,7 @@
     <div class="form">
       <div class="kinds">
         {#each [["local", "Local", "A port on this PC reaches a host behind the SSH server"], ["remote", "Remote", "A port on the SSH server reaches a host near this PC"], ["dynamic", "Dynamic (SOCKS)", "A SOCKS proxy on this PC; traffic leaves through the SSH server"]] as [id, label, help]}
-          <label class="kind" class:on={editing.kind === id}>
+          <label class={["kind", { on: editing.kind === id }]}>
             <input type="radio" name="kind" value={id} bind:group={editing.kind} />
             <strong>{label}</strong>
             <span class="muted">{help}</span>

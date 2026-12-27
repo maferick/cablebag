@@ -123,7 +123,7 @@
 {/each}
 
 {#if editing}
-  <div class="form" class:bare={!!only}>
+  <div class={["form", { bare: !!only }]}>
     {#if !only}<strong class="sub">{editing.id ? "Edit Proxmox server" : "Add a Proxmox server"}</strong>{/if}
     <div class="row2">
       <label class="field grow"><span>Address</span><input bind:value={editing.url} placeholder="pve.lan or https://10.0.0.5:8006" /></label>
@@ -170,7 +170,7 @@
       <p class="muted small"><KeyRound size={12} /> Trusted certificate <span class="mono fp">{editing.fingerprint}</span></p>
     {/if}
 
-    {#if result}<p class="result" class:bad={!result.ok}>{result.text}</p>{/if}
+    {#if result}<p class={["result", { bad: !result.ok }]}>{result.text}</p>{/if}
     <div class="buttons">
       {#if editing.id}
         <button class="btn danger-text" onclick={async () => (await remove(editing!)) && close()}><Trash2 size={14} /> Remove</button>

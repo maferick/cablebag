@@ -77,7 +77,7 @@
       <div><button class="link" onclick={showPublic}>Read the key in the vault again (after it changed there)</button></div>
     {/if}
     {#if newPublic || info?.own_public_key}
-      {@const pub = newPublic || info?.own_public_key || ""}
+      {const pub = $derived(newPublic || info?.own_public_key || "")}
       <div class="field"><span>{newPublic ? "Public key to add as a peer on the server (save to keep the new key)" : "Public key of this side, for the server's peer list"}</span>
         <div class="with-btn">
           <input class="mono" readonly value={pub} />

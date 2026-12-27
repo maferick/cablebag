@@ -401,9 +401,9 @@
             {#if filter}<button class="icon-btn" aria-label="Clear" onclick={() => (filter = "")}><X size={13} /></button>{/if}
           </div>
           <div class="seg" role="radiogroup" aria-label="Show">
-            <button role="radio" aria-checked={show === "all"} class:on={show === "all"} onclick={() => (show = "all")}>All</button>
-            <button role="radio" aria-checked={show === "look"} class:on={show === "look"} onclick={() => (show = "look")}>Needs a look{lookCount ? ` (${lookCount})` : ""}</button>
-            <button role="radio" aria-checked={show === "stopped"} class:on={show === "stopped"} onclick={() => (show = "stopped")}>Stopped{stoppedCount ? ` (${stoppedCount})` : ""}</button>
+            <button role="radio" aria-checked={show === "all"} class={{ on: show === "all" }} onclick={() => (show = "all")}>All</button>
+            <button role="radio" aria-checked={show === "look"} class={{ on: show === "look" }} onclick={() => (show = "look")}>Needs a look{lookCount ? ` (${lookCount})` : ""}</button>
+            <button role="radio" aria-checked={show === "stopped"} class={{ on: show === "stopped" }} onclick={() => (show = "stopped")}>Stopped{stoppedCount ? ` (${stoppedCount})` : ""}</button>
           </div>
         </div>
         <div class="list" bind:this={listEl} role="listbox" tabindex="-1" aria-label="Containers" onkeydown={listKey}>
@@ -415,11 +415,9 @@
               <div class="glabel">{g.project}{#if g.portainer}<span class="tag">Portainer</span>{/if}</div>
             {/if}
             {#each g.items as c (c.id)}
-              {@const s = short(c)}
+              {const s = $derived(short(c))}
               <div
-                class="row"
-                class:sub={g.items.length > 1}
-                class:sel={c.id === picked}
+                class={["row", { sub: g.items.length > 1, sel: c.id === picked }]}
                 data-id={c.id}
                 role="option"
                 aria-selected={c.id === picked}
@@ -430,7 +428,7 @@
               >
                 <span class="smark {mark(c)}" aria-hidden="true"></span>
                 <span class="nm">{c.name}</span>
-                <span class="st" class:bad={s.bad}>{s.text}</span>
+                <span class={["st", { bad: s.bad }]}>{s.text}</span>
               </div>
             {/each}
           {/each}
@@ -438,8 +436,7 @@
             <div class="glabel">Not running</div>
             {#each idle as s (s.file)}
               <div
-                class="row"
-                class:sel={picked === `stack:${s.file}`}
+                class={["row", { sel: picked === `stack:${s.file}` }]}
                 role="option"
                 aria-selected={picked === `stack:${s.file}`}
                 tabindex="-1"
@@ -457,7 +454,7 @@
 
       <aside class="right">
         {#if idlePicked}
-          {@const s = idlePicked}
+          {const s = $derived(idlePicked)}
           <h3>{s.name}</h3>
           <p class="state">Not running: the stack has no containers now.</p>
           <div class="proj">
@@ -469,10 +466,10 @@
             </div>
           </div>
         {:else if current}
-          {@const on = current.state === "running"}
-          {@const web = current.ports.filter((p) => p.public)}
+          {const on = $derived(current.state === "running")}
+          {const web = $derived(current.ports.filter((p) => p.public))}
           <h3>{current.name}</h3>
-          <p class="state" class:bad={short(current).bad}>
+          <p class={["state", { bad: short(current).bad }]}>
             {stateText(current)}{current.restarts ? `, restarted ${current.restarts} ${current.restarts === 1 ? "time" : "times"}` : ""}
           </p>
           <div class="acts">
@@ -487,7 +484,7 @@
             {#if on}<button class="btn" disabled={!!busy[current.id]} onclick={() => containerAction(current, "pause")}><Pause size={14} /> Pause</button>{/if}
           </div>
           <div class="acts">
-            <button class="btn" class:ask={!!question(current)} onclick={() => askAssistant(current)}><Sparkles size={14} /> {question(current) || "Ask the assistant"}</button>
+            <button class={["btn", { ask: !!question(current) }]} onclick={() => askAssistant(current)}><Sparkles size={14} /> {question(current) || "Ask the assistant"}</button>
           </div>
 
           <dl>

@@ -29,13 +29,13 @@
   <div class="tree">
     <SessionTree />
   </div>
-  <section class="fold" class:open={open.macros}>
+  <section class={["fold", { open: open.macros }]}>
     <button class="fh" onclick={() => toggle("macros")} aria-expanded={open.macros}>
       <span class="chev"><ChevronRight size={13} /></span>Macros<span class="count">{macros.list.length}</span>
     </button>
     {#if open.macros}<div class="fb"><MacrosPanel /></div>{/if}
   </section>
-  <section class="fold" class:open={open.tools}>
+  <section class={["fold", { open: open.tools }]}>
     <button class="fh" onclick={() => toggle("tools")} aria-expanded={open.tools}>
       <span class="chev"><ChevronRight size={13} /></span>Tools
     </button>

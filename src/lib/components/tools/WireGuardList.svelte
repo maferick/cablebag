@@ -80,7 +80,7 @@
   {:else}
     <div class="tlist">
       {#each wireguard.list as p (p.id)}
-        {@const st = p.status}
+        {const st = $derived(p.status)}
         <div class="tcard">
           <div class="thead">
             <span class="smark {st ? (st.handshake !== null ? 'connected' : 'connecting') : 'closed'}"></span>
@@ -88,7 +88,7 @@
             {#if users(p.id)}<span class="tag">{users(p.id)} session{users(p.id) === 1 ? "" : "s"}</span>{/if}
             {#if !p.has_key && !p.vault_item}<span class="tag warn">no private key</span>{/if}
             <span class="grow"></span>
-            <span class="state" class:running={st?.handshake !== null && !!st}>
+            <span class={["state", { running: st?.handshake !== null && !!st }]}>
               {#if st}{st.connections} open, {ago(st.handshake)}, {size(st.sent)} sent, {size(st.received)} received{:else}Starts when a session needs it{/if}
             </span>
             <button class="btn" onclick={() => test(p)} title="Start the tunnel and wait for the server's answer"><Activity size={14} /> Test</button>
@@ -105,7 +105,7 @@
             {/if}
           </div>
           {#if st?.warning}<div class="msg">{st.warning}</div>{/if}
-          {#if testing[p.id]}<div class="msg" class:ok={testing[p.id] === "The server answered."}>{testing[p.id]}</div>{/if}
+          {#if testing[p.id]}<div class={["msg", { ok: testing[p.id] === "The server answered." }]}>{testing[p.id]}</div>{/if}
         </div>
       {/each}
     </div>

@@ -42,7 +42,7 @@
       <div class="log">
         {#each log as l, i}
           <button class="lrow" onclick={() => (openLog = openLog === i ? null : i)}>
-            <span class="chev" class:open={openLog === i}><ChevronRight size={12} /></span>
+            <span class={["chev", { open: openLog === i }]}><ChevronRight size={12} /></span>
             <span class="lt">{time(l.at)}</span>
             <span class="ld {l.direction}">{({ sent: "Sent", received: "Answer", error: "Error", ran: "Ran" } as Record<string, string>)[l.direction] ?? l.direction}</span>
             <span class="la">{l.host} · {l.about}</span>

@@ -52,7 +52,7 @@
         <h2>Recent sessions</h2>
         {#if recent.length}
           {#each recent as s (s.id)}
-            {@const k = kindInfo(s.kind)}
+            {const k = $derived(kindInfo(s.kind))}
             <button class="item" onclick={() => app.openSession(s)}>
               <k.icon size={15} />
               <span class="nm">{s.name}</span>
